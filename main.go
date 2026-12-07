@@ -94,6 +94,7 @@ func (m *Monitor) check() {
 	firstCheck := m.lastChange.IsZero()
 
 	if isUp != prevUp || firstCheck {
+		prevChange := m.lastChange
 		m.isUp = isUp
 		m.lastChange = now
 
@@ -102,7 +103,7 @@ func (m *Monitor) check() {
 			if firstCheck {
 				msg = fmt.Sprintf("🟢 Network monitor started. %s is UP.", m.config.Target)
 			} else {
-				downtime := now.Sub(m.lastChange).Round(time.Second)
+				downtime := now.Sub(prevChange).Round(time.Second)
 				msg = fmt.Sprintf("🟢 %s is back UP! (was down for %s)", m.config.Target, downtime)
 			}
 		} else {
